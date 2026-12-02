@@ -1,17 +1,15 @@
-import Libs.logback_classic
-
 plugins {
     application
-    kotlin("jvm")
+    alias(libs.plugins.kotlin.jvm)
 }
 
 dependencies {
     implementation(project(":toudou-domain"))
-    implementation(Kotlin.stdlib.jdk8)
-    implementation(Ktor.server.core)
-    implementation(Ktor.server.netty)
-    implementation(Ktor.features.gson)
-    implementation(logback_classic)
+    implementation(libs.ktor.server.core)
+    implementation(libs.ktor.server.netty)
+    implementation(libs.ktor.server.content.negotiation)
+    implementation(libs.ktor.serialization.gson)
+    implementation(libs.logback.classic)
 }
 
 application {

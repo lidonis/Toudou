@@ -1,10 +1,5 @@
-import Libs.cucumber_java8
-import Libs.cucumber_junit
-import Libs.kotest_assertions_ktor
-import Testing.Kotest
-
 plugins {
-    kotlin("jvm")
+    alias(libs.plugins.kotlin.jvm)
 }
 
 listOf("domain", "server").forEach {
@@ -17,8 +12,8 @@ listOf("domain", "server").forEach {
         }
     }
 
-    val newTest = task<Test>("${it}Test") {
-        description = "Runs ${it} tests."
+    val newTest = tasks.register<Test>("${it}Test") {
+        description = "Runs $it tests."
         group = "verification"
 
         testClassesDirs = sourceSets["${it}Test"].output.classesDirs
@@ -31,17 +26,11 @@ listOf("domain", "server").forEach {
 }
 
 dependencies {
-    testImplementation(Kotlin.stdlib.jdk8)
-    testImplementation(cucumber_java8)
-    testImplementation(cucumber_junit)
-    testImplementation(Kotest.assertions.core)
+    testImplementation(libs.cucumber.java8)
+    testImplementation(libs.cucumber.junit)
+    testImplementation(libs.kotest.assertions.core)
     "domainTestImplementation"(project(":toudou-domain"))
     "serverTestImplementation"(project(":toudou-server"))
-    "serverTestImplementation"(Ktor.server.testHost)
-    "serverTestImplementation"(kotest_assertions_ktor)
-    "serverTestImplementation"(Kotest.assertions.json)
-}
-
-tasks.test {
-    useJUnitPlatform()
+    "serverTestImplementation"(libs.ktor.server.test.host)
+    "serverTestImplementation"(libs.kotest.assertions.json)
 }
