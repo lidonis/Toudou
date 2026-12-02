@@ -1,7 +1,3 @@
 plugins {
-    kotlin("jvm")
-}
-
-dependencies {
-    implementation(Kotlin.stdlib.jdk8)
+    alias(libs.plugins.kotlin.jvm)
 }
