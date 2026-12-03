@@ -2,7 +2,7 @@
 kotlin = "2.4.10"
 ktor = "3.6.2"
 cucumber = "7.34.3"
-kotest = "6.2.4"
+kotest = "6.2.7"
 logback = "1.6.3"
 
 [plugins]
